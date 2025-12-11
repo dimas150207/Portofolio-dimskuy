@@ -1,13 +1,290 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BELAJAR MEMBUAT WEB PORTOFOLIO</title>
-</head>
-<body>
-    <h1>GITHUB YES VSCODE</h1>
-    <P>DI GITHUB</P>
-    <P>CONTOH</P>
+  <head>
+    <!-- ...existing code... -->
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- ...existing code... -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programming Pemula.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <!-- ...existing code... -->
+
+  <!-- Modal Sign Up -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeSignup">&times;</span>
+      <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+      <form id="signupForm" class="signup-form">
+        <label for="signupName">Nama Lengkap</label>
+        <input type="text" id="signupName" name="signupName" required />
+
+        <label for="signupEmail">Email</label>
+        <input type="email" id="signupEmail" name="signupEmail" required />
+
+        <label for="signupPassword">Password</label>
+        <input
+          type="password"
+          id="signupPassword"
+          name="signupPassword"
+          required
+          minlength="6"
+        />
+
+        <button type="submit" class="tbl-biru">
+          <i class="fas fa-user-check"></i> Daftar
+        </button>
+      </form>
+    </div>
+  </div>
+  <!-- ...existing code... -->
+  <body>
+    <nav>
+      <div class="wrapper">
+        <div class="logo"><a href="">RUMAH_BELAJAR</a></div>
+        <div class="menu">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#tutors">Tutors</a></li>
+            <li><a href="#portofolio">Portofolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+              <a href="#" class="tbl-biru"
+                ><i class="fas fa-user-plus"></i> Sign up</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="wrapper">
+      <!-- untuk home -->
+      <section id="home">
+        <img
+          src="https://img.freepik.com/free-vector/8000-210_138676-7714.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+          alt="https://img.freepik.com/free-vector/8000-210_138676-7714.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+        />
+        <div class="kolom">
+          <p class="deskripsi">Belajar Programming #Dirumahaja</p>
+          <h2>Tetap Sehat, Tetap Semangat, Tetap heppy always</h2>
+          <p>
+            _Welcome To Home Study_ "Selamat datang di rumah belajar" Mari
+            Belajar Bersama untuk kamu Programing Pemula.
+          </p>
+          <p>
+            <a href="#" class="tbl-pink info-btn"><i class="fas fa-book-open"></i> Pelajari lebih lanjut</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- untuk courses -->
+      <section id="courses">
+        <div class="kolom">
+          <p class="deskripsi">You Will Need This</p>
+          <h2>Online courses</h2>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga
+            accusantium recusandae culpa quod quia quidem nisi modi
+            necessitatibus aperiam ut, atque excepturi voluptatum. Illo et quia
+            quos, sint architecto ab.
+          </p>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga
+            accusantium recusandae culpa quod quia quidem nisi modi
+            necessitatibus aperiam ut, atque excepturi voluptatum. Illo et quia
+            quos, sint architecto ab.
+          </p>
+          <p><a href="#" class="tbl-biru info-btn"> Pelajari Lebih lanjut</a></p>
+        </div>
+        <img
+          src="https://img.freepik.com/free-vector/cute-astronaut-floating-with-satellite-rocket-space-cartoon-vector-icon-illustration-science_138676-8894.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+          alt="https://img.freepik.com/free-vector/cute-astronaut-floating-with-satellite-rocket-space-cartoon-vector-icon-illustration-science_138676-8894.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+        />
+      </section>
+
+      <!-- untuk tutors -->
+      <section id="tutors">
+        <div class="tengah">
+          <div class="kolom">
+            <p class="deskripsi">Our Top Tutors</p>
+            <h2>Tutors</h2>
+            <p>
+              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Beatae,
+              consequuntur.
+            </p>
+          </div>
+
+          <div class="tutor-list">
+            <div class="kartu-tutor">
+              <img
+                src="https://img.freepik.com/free-vector/astronaut-riding-king-kong-robot-with-gun-cartoon-vector-icon-illustration-science-technology-flat_138676-14370.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+                alt="https://img.freepik.com/free-vector/astronaut-riding-king-kong-robot-with-gun-cartoon-vector-icon-illustration-science-technology-flat_138676-14370.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+              />
+              <p>Astro Boyy Nasa</p>
+            </div>
+            <div class="kartu-tutor">
+              <img
+                src="https://img.freepik.com/free-vector/cute-astronaut-riding-rocket-with-alien-cartoon-vector-icon-illustration-science-technology-isolate_138676-11447.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+                alt="//img.freepik.com/free-vector/cute-astronaut-riding-rocket-with-alien-cartoon-vector-icon-illustration-science-technology-isolate_138676-11447.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+              />
+              <p>Astro Boyy Nasa</p>
+            </div>
+            <div class="kartu-tutor">
+              <img
+                src="https://img.freepik.com/free-vector/cute-astronaut-holding-space-board-earth-cartoon-vector-icon-illustration-science-technology_138676-6910.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+                alt="https://img.freepik.com/free-vector/cute-astronaut-holding-space-board-earth-cartoon-vector-icon-illustration-science-technology_138676-6910.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+              />
+              <p>Astro Boyy Nasa</p>
+            </div>
+            <div class="kartu-tutor">
+              <img
+                src="https://img.freepik.com/free-vector/astronaut-holding-flag-space-cartoon-icon-illustration-technology-space-icon-isolated-flat-cartoon-style_138676-3099.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+                alt="https://img.freepik.com/free-vector/astronaut-holding-flag-space-cartoon-icon-illustration-technology-space-icon-isolated-flat-cartoon-style_138676-3099.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
+              />
+              <p>Astro Boyy Nasa</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- untuk portofolio -->
+      <section id="portofolio">
+        <div class="tengah">
+          <div class="kolom">
+            <p class="deskripsi">our top portofolio</p>
+            <p>
+              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Soluta
+              quam repudiandae numquam aut eos aspernatur animi veritatis
+              officiis dolore ex.
+            </p>
+          </div>
+
+          <div class="portofolio-list">
+            <div class="kartu-portofolio">
+              <img
+                src="https://th.bing.com/th/id/OIP.dSUfFaqxdaYwY0rGBWKCTQHaHa?w=182&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                alt="https://th.bing.com/th/id/OIP.dSUfFaqxdaYwY0rGBWKCTQHaHa?w=182&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+              />
+            </div>
+            <div class="kartu-portofolio">
+              <img
+                src="https://th.bing.com/th/id/OIP.2ef-X1b7nppbaJC589dsGgHaF8?w=227&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                alt="https://th.bing.com/th/id/OIP.2ef-X1b7nppbaJC589dsGgHaF8?w=227&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+              />
+            </div>
+            <div class="kartu-portofolio">
+              <img
+                src="https://th.bing.com/th/id/OIP.A2UHm3-svMpysI2Yd2UdcgHaGd?w=216&h=189&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                alt="https://th.bing.com/th/id/OIP.A2UHm3-svMpysI2Yd2UdcgHaGd?w=216&h=189&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+              />
+            </div>
+            <div class="kartu-portofolio">
+              <img
+                src="https://th.bing.com/th/id/OIP.lLnk05QEqixJYdJgPaWYGgHaGd?w=190&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                alt="https://th.bing.com/th/id/OIP.lLnk05QEqixJYdJgPaWYGgHaGd?w=190&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+              />
+            </div>
+            <div class="kartu-portofolio">
+              <img
+                src="https://th.bing.com/th/id/OIP.oKiJX8IQhUVQNOitG-5OnwHaFj?w=206&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+                alt="https://th.bing.com/th/id/OIP.oKiJX8IQhUVQNOitG-5OnwHaFj?w=206&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="contact">
+      <!-- Tambahan form kontak interaktif -->
+
+      <form id="contactForm" class="contact-form">
+        <h3>Kirim Pesan</h3>
+        <label for="name">Nama:</label>
+        <input type="text" id="name" name="name" required />
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required />
+        <label for="message">Pesan:</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button type="submit" class="tbl-biru">
+          <i class="fas fa-paper-plane"></i> Kirim
+        </button>
+      </form>
+
+      <div class="wrapper">
+        <div class="footer">
+          <div class="footer-section">
+            <h3>Data sosial</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum,
+              beatae?
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Akun media</h3>
+            <p>Youtube/Tiktok Instagram</p>
+          </div>
+          <div class="footer-section">
+            <h3>Website</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum,
+              beatae?
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Alamat</h3>
+            <p>
+              JL.Masjid Al karomah Baitulmuttaqin Blok MI Islamiyah Balamoa
+              RT01/RW05 Kec.Pangkah Kab.Tegal
+            </p>
+            <p>Kode Pos: 52471</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="copyright">
+      <div class="wrapper">
+        &copy; 2025. <b>RUMAH_BELAJAR</b> All Rihgts Reserved.
+      </div>
+    </div>
+
+    <script src="js/script.js"></script>
+  
+  <!-- Modal Info Pelajari Lebih Lanjut -->
+<div id="infoModal" class="modal">
+  <div class="modal-content">
+    <span class="close" id="closeInfo">&times;</span>
+    <h2><i class="fas fa-book-open"></i> Pelajari Lebih Lanjut</h2>
+    <p>
+      Selamat datang di Rumah Belajar!  
+      Di sini kamu bisa belajar pemrograman dari dasar, mengikuti kursus online, mendapatkan mentor, dan mengembangkan portofolio.  
+      <br><br>
+      <b>Fitur:</b>
+      <ul>
+        <li><i class="fas fa-laptop-code"></i> Materi Pemrograman Interaktif</li>
+        <li><i class="fas fa-chalkboard-teacher"></i> Tutor Berpengalaman</li>
+        <li><i class="fas fa-certificate"></i> Sertifikat Kursus</li>
+        <li><i class="fas fa-users"></i> Komunitas Belajar</li>
+      </ul>
+      <br>
+      Yuk mulai perjalanan belajarmu bersama kami!
+    </p>
+    <button class="tbl-biru" id="infoToSignup">
+      <i class="fas fa-user-plus"></i> Daftar Sekarang
+    </button>
+  </div>
+</div>
 </body>
 </html>
