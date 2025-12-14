@@ -1,12 +1,11 @@
-document
-  .getElementById("contactFrom")
-  .addEventListener("submit", function (event) {
-    event.preventDefault();
-    alert("Thank you for your message!");
-  });
+// Modernized script: fixes, animations, theme toggle, back-to-top
 
-// Tambahan interaksi form kontak
+// Initialize when DOM ready
 document.addEventListener("DOMContentLoaded", function () {
+  // Initialize AOS if available
+  if (window.AOS) AOS.init({ duration: 700, once: true });
+
+  // Contact form
   const form = document.getElementById("contactForm");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -15,140 +14,124 @@ document.addEventListener("DOMContentLoaded", function () {
       form.reset();
     });
   }
-});
 
-// Smooth scroll untuk navigasi
-document.querySelectorAll('nav ul li a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    const target = document.querySelector(this.getAttribute("href"));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth" });
-    }
+  // Smooth scroll for in-page anchors
+  document.querySelectorAll('nav a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      const href = this.getAttribute("href");
+      if (href === "#" || href === "#signup") return; // allow buttons
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
   });
-});
 
-// Efek hover pada kartu tutor dan portofolio
-document.querySelectorAll(".kartu-tutor, .kartu-portofolio").forEach((card) => {
-  card.addEventListener("mouseenter", function () {
-    this.style.transform = "scale(1.07)";
-    this.style.transition = "transform 0.2s";
-    this.style.boxShadow = "0 4px 16px rgba(0,0,0,0.12)";
-  });
-  card.addEventListener("mouseleave", function () {
-    this.style.transform = "scale(1)";
-    this.style.boxShadow = "none";
-  });
-});
+  // Hover/card micro-interactions (class toggles for CSS animation)
+  document
+    .querySelectorAll(".kartu-tutor, .kartu-portofolio")
+    .forEach((card) => {
+      card.addEventListener("mouseenter", () => card.classList.add("is-hover"));
+      card.addEventListener("mouseleave", () =>
+        card.classList.remove("is-hover")
+      );
+    });
 
-// ...existing code...
-
-// Animasi fade-in saat scroll
-const faders = document.querySelectorAll(
-  ".kartu-tutor, .kartu-portofolio, section img"
-);
-const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
-const appearOnScroll = new IntersectionObserver(function (
-  entries,
-  appearOnScroll
-) {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.style.opacity = 1;
-    entry.target.style.transform = "translateY(0)";
-    appearOnScroll.unobserve(entry.target);
-  });
-},
-appearOptions);
-
-faders.forEach((fader) => {
-  fader.style.opacity = 0;
-  fader.style.transform = "translateY(40px)";
-  appearOnScroll.observe(fader);
-});
-
-// Modal Sign Up
-document.addEventListener("DOMContentLoaded", function () {
-  const signupBtn = document.querySelector('.tbl-biru[href="#"]');
-  const modal = document.getElementById("signupModal");
-  const closeBtn = document.getElementById("closeSignup");
+  // Modal Sign Up
+  const signupBtn = document.getElementById("signupBtn");
+  const signupModal = document.getElementById("signupModal");
+  const closeSignup = document.getElementById("closeSignup");
   const signupForm = document.getElementById("signupForm");
 
-  if (signupBtn && modal && closeBtn && signupForm) {
+  function closeModal(modal) {
+    if (modal) modal.style.display = "none";
+  }
+  function openModal(modal) {
+    if (modal) modal.style.display = "flex";
+  }
+
+  if (signupBtn && signupModal) {
     signupBtn.addEventListener("click", function (e) {
       e.preventDefault();
-      modal.style.display = "flex";
-    });
-
-    closeBtn.onclick = function () {
-      modal.style.display = "none";
-    };
-
-    window.onclick = function (event) {
-      if (event.target == modal) {
-        modal.style.display = "none";
-      }
-    };
-
-    signupForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      // Validasi sederhana
-      const name = document.getElementById("signupName").value.trim();
-      const email = document.getElementById("signupEmail").value.trim();
-      const password = document.getElementById("signupPassword").value;
-
-      if (name.length < 3) {
-        alert("Nama minimal 3 karakter.");
-        return;
-      }
-      if (!email.includes("@") || !email.includes(".")) {
-        alert("Email tidak valid.");
-        return;
-      }
-      if (password.length < 6) {
-        alert("Password minimal 6 karakter.");
-        return;
-      }
-
-      alert("Pendaftaran berhasil!\nSelamat datang, " + name + "!");
-      signupForm.reset();
-      modal.style.display = "none";
+      openModal(signupModal);
     });
   }
-});
+  if (closeSignup) closeSignup.onclick = () => closeModal(signupModal);
+  window.addEventListener("click", (ev) => {
+    if (ev.target === signupModal) closeModal(signupModal);
+  });
 
-// Modal Info Pelajari Lebih Lanjut
-document.addEventListener("DOMContentLoaded", function () {
+  if (signupForm) {
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const pw = document.getElementById("signupPassword").value || "";
+      if (name.length < 3) return alert("Nama minimal 3 karakter.");
+      if (!email.includes("@") || !email.includes("."))
+        return alert("Email tidak valid.");
+      if (pw.length < 6) return alert("Password minimal 6 karakter.");
+      alert("Pendaftaran berhasil!\nSelamat datang, " + name + "!");
+      signupForm.reset();
+      closeModal(signupModal);
+    });
+  }
+
+  // Info modal handlers
   const infoBtns = document.querySelectorAll(".info-btn");
   const infoModal = document.getElementById("infoModal");
   const closeInfo = document.getElementById("closeInfo");
   const infoToSignup = document.getElementById("infoToSignup");
-  const signupModal = document.getElementById("signupModal");
 
-  infoBtns.forEach((btn) => {
+  infoBtns.forEach((btn) =>
     btn.addEventListener("click", function (e) {
       e.preventDefault();
-      infoModal.style.display = "flex";
+      openModal(infoModal);
+    })
+  );
+  if (closeInfo) closeInfo.onclick = () => closeModal(infoModal);
+  window.addEventListener("click", (ev) => {
+    if (ev.target === infoModal) closeModal(infoModal);
+  });
+  if (infoToSignup)
+    infoToSignup.addEventListener("click", () => {
+      closeModal(infoModal);
+      openModal(signupModal);
     });
+
+  // Theme toggle (light/dark preference persisted)
+  const themeToggle = document.getElementById("themeToggle");
+  const prefersDark =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const savedTheme = localStorage.getItem("rb-theme");
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeToggle) themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  };
+  if (savedTheme) applyTheme(savedTheme);
+  else applyTheme(prefersDark ? "dark" : "light");
+  if (themeToggle)
+    themeToggle.addEventListener("click", () => {
+      const current =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "dark"
+          : "light";
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      localStorage.setItem("rb-theme", next);
+    });
+
+  // Back-to-top
+  const back = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    if (!back) return;
+    if (window.scrollY > 300) back.classList.add("visible");
+    else back.classList.remove("visible");
   });
-
-  if (closeInfo) {
-    closeInfo.onclick = function () {
-      infoModal.style.display = "none";
-    };
-  }
-
-  window.addEventListener("click", function (event) {
-    if (event.target == infoModal) {
-      infoModal.style.display = "none";
-    }
-  });
-
-  // Tombol Daftar Sekarang di modal info langsung buka modal signup
-  if (infoToSignup && signupModal) {
-    infoToSignup.onclick = function () {
-      infoModal.style.display = "none";
-      signupModal.style.display = "flex";
-    };
-  }
+  if (back)
+    back.addEventListener("click", () =>
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    );
 });

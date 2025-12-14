@@ -12,6 +12,8 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+    <!-- AOS Animate On Scroll -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
     <!-- ...existing code... -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,39 +21,11 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <!-- ...existing code... -->
-
-  <!-- Modal Sign Up -->
-  <div id="signupModal" class="modal">
-    <div class="modal-content">
-      <span class="close" id="closeSignup">&times;</span>
-      <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
-      <form id="signupForm" class="signup-form">
-        <label for="signupName">Nama Lengkap</label>
-        <input type="text" id="signupName" name="signupName" required />
-
-        <label for="signupEmail">Email</label>
-        <input type="email" id="signupEmail" name="signupEmail" required />
-
-        <label for="signupPassword">Password</label>
-        <input
-          type="password"
-          id="signupPassword"
-          name="signupPassword"
-          required
-          minlength="6"
-        />
-
-        <button type="submit" class="tbl-biru">
-          <i class="fas fa-user-check"></i> Daftar
-        </button>
-      </form>
-    </div>
-  </div>
-  <!-- ...existing code... -->
   <body>
     <nav>
       <div class="wrapper">
         <div class="logo"><a href="">RUMAH_BELAJAR</a></div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
         <div class="menu">
           <ul>
             <li><a href="#home">Home</a></li>
@@ -60,9 +34,9 @@
             <li><a href="#portofolio">Portofolio</a></li>
             <li><a href="#contact">Contact</a></li>
             <li>
-              <a href="#" class="tbl-biru"
-                ><i class="fas fa-user-plus"></i> Sign up</a
-              >
+              <a href="#" class="tbl-biru" id="signupBtn">
+                <i class="fas fa-user-plus"></i> Sign up
+              </a>
             </li>
           </ul>
         </div>
@@ -70,7 +44,7 @@
     </nav>
     <div class="wrapper">
       <!-- untuk home -->
-      <section id="home">
+      <section id="home" data-aos="fade-up">
         <img
           src="https://img.freepik.com/free-vector/8000-210_138676-7714.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
           alt="https://img.freepik.com/free-vector/8000-210_138676-7714.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
@@ -89,7 +63,7 @@
       </section>
 
       <!-- untuk courses -->
-      <section id="courses">
+      <section id="courses" data-aos="fade-up">
         <div class="kolom">
           <p class="deskripsi">You Will Need This</p>
           <h2>Online courses</h2>
@@ -114,7 +88,7 @@
       </section>
 
       <!-- untuk tutors -->
-      <section id="tutors">
+      <section id="tutors" data-aos="fade-up">
         <div class="tengah">
           <div class="kolom">
             <p class="deskripsi">Our Top Tutors</p>
@@ -126,28 +100,28 @@
           </div>
 
           <div class="tutor-list">
-            <div class="kartu-tutor">
+            <div class="kartu-tutor" data-aos="zoom-in">
               <img
                 src="https://img.freepik.com/free-vector/astronaut-riding-king-kong-robot-with-gun-cartoon-vector-icon-illustration-science-technology-flat_138676-14370.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
                 alt="https://img.freepik.com/free-vector/astronaut-riding-king-kong-robot-with-gun-cartoon-vector-icon-illustration-science-technology-flat_138676-14370.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
               />
               <p>Astro Boyy Nasa</p>
             </div>
-            <div class="kartu-tutor">
+            <div class="kartu-tutor" data-aos="zoom-in">
               <img
                 src="https://img.freepik.com/free-vector/cute-astronaut-riding-rocket-with-alien-cartoon-vector-icon-illustration-science-technology-isolate_138676-11447.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
                 alt="//img.freepik.com/free-vector/cute-astronaut-riding-rocket-with-alien-cartoon-vector-icon-illustration-science-technology-isolate_138676-11447.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
               />
               <p>Astro Boyy Nasa</p>
             </div>
-            <div class="kartu-tutor">
+            <div class="kartu-tutor" data-aos="zoom-in">
               <img
                 src="https://img.freepik.com/free-vector/cute-astronaut-holding-space-board-earth-cartoon-vector-icon-illustration-science-technology_138676-6910.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
                 alt="https://img.freepik.com/free-vector/cute-astronaut-holding-space-board-earth-cartoon-vector-icon-illustration-science-technology_138676-6910.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
               />
               <p>Astro Boyy Nasa</p>
             </div>
-            <div class="kartu-tutor">
+            <div class="kartu-tutor" data-aos="zoom-in">
               <img
                 src="https://img.freepik.com/free-vector/astronaut-holding-flag-space-cartoon-icon-illustration-technology-space-icon-isolated-flat-cartoon-style_138676-3099.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
                 alt="https://img.freepik.com/free-vector/astronaut-holding-flag-space-cartoon-icon-illustration-technology-space-icon-isolated-flat-cartoon-style_138676-3099.jpg?ga=GA1.1.1662752252.1740457057&semt=ais_hybrid"
@@ -159,7 +133,7 @@
       </section>
 
       <!-- untuk portofolio -->
-      <section id="portofolio">
+      <section id="portofolio" data-aos="fade-up">
         <div class="tengah">
           <div class="kolom">
             <p class="deskripsi">our top portofolio</p>
@@ -171,31 +145,31 @@
           </div>
 
           <div class="portofolio-list">
-            <div class="kartu-portofolio">
+            <div class="kartu-portofolio" data-aos="zoom-in">
               <img
                 src="https://th.bing.com/th/id/OIP.dSUfFaqxdaYwY0rGBWKCTQHaHa?w=182&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
                 alt="https://th.bing.com/th/id/OIP.dSUfFaqxdaYwY0rGBWKCTQHaHa?w=182&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
               />
             </div>
-            <div class="kartu-portofolio">
+            <div class="kartu-portofolio" data-aos="zoom-in">
               <img
                 src="https://th.bing.com/th/id/OIP.2ef-X1b7nppbaJC589dsGgHaF8?w=227&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
                 alt="https://th.bing.com/th/id/OIP.2ef-X1b7nppbaJC589dsGgHaF8?w=227&h=183&c=7&r=0&o=5&dpr=1.5&pid=1.7"
               />
             </div>
-            <div class="kartu-portofolio">
+            <div class="kartu-portofolio" data-aos="zoom-in">
               <img
                 src="https://th.bing.com/th/id/OIP.A2UHm3-svMpysI2Yd2UdcgHaGd?w=216&h=189&c=7&r=0&o=5&dpr=1.5&pid=1.7"
                 alt="https://th.bing.com/th/id/OIP.A2UHm3-svMpysI2Yd2UdcgHaGd?w=216&h=189&c=7&r=0&o=5&dpr=1.5&pid=1.7"
               />
             </div>
-            <div class="kartu-portofolio">
+            <div class="kartu-portofolio" data-aos="zoom-in">
               <img
                 src="https://th.bing.com/th/id/OIP.lLnk05QEqixJYdJgPaWYGgHaGd?w=190&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
                 alt="https://th.bing.com/th/id/OIP.lLnk05QEqixJYdJgPaWYGgHaGd?w=190&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
               />
             </div>
-            <div class="kartu-portofolio">
+            <div class="kartu-portofolio" data-aos="zoom-in">
               <img
                 src="https://th.bing.com/th/id/OIP.oKiJX8IQhUVQNOitG-5OnwHaFj?w=206&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
                 alt="https://th.bing.com/th/id/OIP.oKiJX8IQhUVQNOitG-5OnwHaFj?w=206&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7"
@@ -259,32 +233,64 @@
         &copy; 2025. <b>RUMAH_BELAJAR</b> All Rihgts Reserved.
       </div>
     </div>
+    <!-- Modal Sign Up (moved inside body for proper behavior) -->
+    <div id="signupModal" class="modal">
+      <div class="modal-content">
+        <span class="close" id="closeSignup">&times;</span>
+        <h2><i class="fas fa-user-plus"></i> Sign Up</h2>
+        <form id="signupForm" class="signup-form">
+          <label for="signupName">Nama Lengkap</label>
+          <input type="text" id="signupName" name="signupName" required />
 
-    <script src="js/script.js"></script>
-  
-  <!-- Modal Info Pelajari Lebih Lanjut -->
-<div id="infoModal" class="modal">
-  <div class="modal-content">
-    <span class="close" id="closeInfo">&times;</span>
-    <h2><i class="fas fa-book-open"></i> Pelajari Lebih Lanjut</h2>
-    <p>
-      Selamat datang di Rumah Belajar!  
-      Di sini kamu bisa belajar pemrograman dari dasar, mengikuti kursus online, mendapatkan mentor, dan mengembangkan portofolio.  
-      <br><br>
-      <b>Fitur:</b>
-      <ul>
-        <li><i class="fas fa-laptop-code"></i> Materi Pemrograman Interaktif</li>
-        <li><i class="fas fa-chalkboard-teacher"></i> Tutor Berpengalaman</li>
-        <li><i class="fas fa-certificate"></i> Sertifikat Kursus</li>
-        <li><i class="fas fa-users"></i> Komunitas Belajar</li>
-      </ul>
-      <br>
-      Yuk mulai perjalanan belajarmu bersama kami!
-    </p>
-    <button class="tbl-biru" id="infoToSignup">
-      <i class="fas fa-user-plus"></i> Daftar Sekarang
-    </button>
-  </div>
-</div>
-</body>
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" name="signupEmail" required />
+
+          <label for="signupPassword">Password</label>
+          <input
+            type="password"
+            id="signupPassword"
+            name="signupPassword"
+            required
+            minlength="6"
+          />
+
+          <button type="submit" class="tbl-biru">
+            <i class="fas fa-user-check"></i> Daftar
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Info Pelajari Lebih Lanjut -->
+    <div id="infoModal" class="modal">
+      <div class="modal-content">
+        <span class="close" id="closeInfo">&times;</span>
+        <h2><i class="fas fa-book-open"></i> Pelajari Lebih Lanjut</h2>
+        <p>
+          Selamat datang di Rumah Belajar!
+          Di sini kamu bisa belajar pemrograman dari dasar, mengikuti kursus online, mendapatkan mentor, dan mengembangkan portofolio.
+          <br><br>
+          <b>Fitur:</b>
+          <ul>
+            <li><i class="fas fa-laptop-code"></i> Materi Pemrograman Interaktif</li>
+            <li><i class="fas fa-chalkboard-teacher"></i> Tutor Berpengalaman</li>
+            <li><i class="fas fa-certificate"></i> Sertifikat Kursus</li>
+            <li><i class="fas fa-users"></i> Komunitas Belajar</li>
+          </ul>
+          <br>
+          Yuk mulai perjalanan belajarmu bersama kami!
+        </p>
+        <button class="tbl-biru" id="infoToSignup">
+          <i class="fas fa-user-plus"></i> Daftar Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- Back to top -->
+    <button id="backToTop" class="back-to-top" title="Back to top">↑</button>
+
+    <!-- AOS and main script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
